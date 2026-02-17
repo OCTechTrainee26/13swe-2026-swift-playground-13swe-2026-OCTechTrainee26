@@ -26,6 +26,14 @@ struct SwiftPlayground {
             }
         }
 
+        print (
+            "Expensive lunches = ", lunches.filter { number in
+                    return number > 5
+                }
+        )
+
+
+
         // Part 6 — Snack Spending Simulation (while loop)
         // The student also buys snacks.
         // Write a while loop that keeps adding snacks until snack spending reaches at least $10.
@@ -84,8 +92,24 @@ struct SwiftPlayground {
         // It should find the most expensive lunch cost.
         // Print:
         // Most expensive lunch: $9.20
-        print("Most expensive lunch: $\(mostExpensiveDay(prices: lunches))")
+        print("Most expensive lunch: $\(mostExpensiveDay(prices: lunches))\n")
+
+        compactMapStuff()
+        midnightFilter()
+        let sample = "moonlight"
+        let testEight = accepts(sample, isValid: { longerThanEight(string: $0 )})
+        print("Is more than eight: \(testEight)")
+        let testLowercase = accepts(sample, isValid: { isLowercase(string: $0 )})
+        print("Is all lowercase: \(testLowercase)")
     }
+}
+
+func longerThanEight(string: String) -> Bool {
+    return string.count > 8
+}
+
+func isLowercase(string: String) -> Bool {
+    return string == string.lowercased()
 }
 
 // Part 2 — Print Each Day’s Spending (for loop)
@@ -127,4 +151,37 @@ func mostExpensiveDay(prices: [Double]) -> Double {
     } else {
         return 0.00
     }
+}
+
+func compactMapStuff() {
+    let mixed = ["cat", "7", "owl", "15", "dog", "3"]
+
+    let mixedOutput = mixed.compactMap { Int($0) }
+
+    print("Compact Map Output: \(mixedOutput)")
+}
+
+func midnightFilter() {
+    let sightings = [
+        (name: "moth", score: 3),
+        (name: "wolf", score: 9),
+        (name: "raven", score: 4),
+        (name: "mist", score: 7),
+        (name: "wisp", score: 2)
+    ]
+
+    // Can use hasPrefix instead -> Specific and more performant for strings
+    let sightingsStartingWithMOrW = sightings.filter { $0.name.starts(with: "m") || $0.name.starts(with: "w")}
+    print("Sightings starting with M or W: \(sightingsStartingWithMOrW)")
+    let scores = sightings.map { $0.score }
+    let scoreTotals = scores.reduce(0, +)
+    print("Score totals: \(scoreTotals)")
+    let minScore = scores.min { $0 < $1 } ?? 0
+    let maxScore = scores.max { $0 < $1 } ?? 0
+    print("Min score: \(minScore)")
+    print("Max score: \(maxScore)")
+}
+
+func accepts(_ input: String, isValid: (String) -> Bool) -> Bool {
+    return isValid(input)
 }
